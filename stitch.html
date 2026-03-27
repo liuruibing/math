@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MathGarden | Shanghai Explorer Dashboard</title>
+<!-- Google Fonts: Plus Jakarta Sans & Be Vietnam Pro -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#f6f6f6",
+              "background": "#f6f6f6",
+              "on-secondary-fixed-variant": "#7c2e8b",
+              "on-primary": "#ffeff1",
+              "on-surface": "#2d2f2f",
+              "error-dim": "#a70138",
+              "on-tertiary-fixed": "#03501b",
+              "inverse-primary": "#fd6c9c",
+              "primary-container": "#ff709f",
+              "on-primary-fixed-variant": "#5d002b",
+              "primary": "#a7295a",
+              "on-secondary": "#ffeefc",
+              "surface-container-low": "#f0f1f1",
+              "error-container": "#f74b6d",
+              "surface-tint": "#a7295a",
+              "primary-fixed": "#ff709f",
+              "secondary-fixed": "#fabdff",
+              "on-tertiary-fixed-variant": "#2a6e35",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-container": "#712481",
+              "on-primary-fixed": "#000000",
+              "surface-container-high": "#e1e3e3",
+              "secondary-dim": "#7a2d8a",
+              "tertiary": "#246830",
+              "on-tertiary-container": "#1f632c",
+              "error": "#b41340",
+              "secondary-container": "#fabdff",
+              "tertiary-container": "#b4fdb4",
+              "on-error": "#ffefef",
+              "outline-variant": "#acadad",
+              "surface-variant": "#dbdddd",
+              "on-background": "#2d2f2f",
+              "primary-fixed-dim": "#f06292",
+              "tertiary-dim": "#165c25",
+              "surface-dim": "#d3d5d5",
+              "outline": "#767777",
+              "surface-container-highest": "#dbdddd",
+              "on-error-container": "#510017",
+              "tertiary-fixed-dim": "#a6eea7",
+              "secondary-fixed-dim": "#f5a9ff",
+              "secondary": "#883a97",
+              "inverse-surface": "#0c0f0f",
+              "inverse-on-surface": "#9c9d9d",
+              "tertiary-fixed": "#b4fdb4",
+              "primary-dim": "#971b4e",
+              "on-secondary-fixed": "#5b076c",
+              "surface-container": "#e7e8e8",
+              "surface-bright": "#f6f6f6",
+              "on-surface-variant": "#5a5c5c",
+              "on-tertiary": "#cfffcc",
+              "on-primary-container": "#4c0022"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .papercraft-shadow {
+            box-shadow: 0 12px 32px rgba(167, 41, 90, 0.08);
+        }
+        .asymmetric-bubble {
+            border-top-left-radius: 3rem;
+            border-top-right-radius: 3rem;
+            border-bottom-right-radius: 3rem;
+            border-bottom-left-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl bg-slate-100/10 shadow-[0_12px_32px_rgba(167,41,90,0.08)]">
+<div class="flex justify-between items-center w-full px-10 py-4 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-pink-600 dark:text-pink-400 tracking-tight font-headline">MathGarden</span>
+<nav class="hidden md:flex gap-6 font-headline font-bold text-lg">
+<a class="text-pink-700 dark:text-pink-300 border-b-4 border-pink-400 pb-1 hover:text-pink-500 transition-colors duration-300" href="#">Units</a>
+<a class="text-slate-500 dark:text-slate-400 pb-1 hover:text-pink-500 transition-colors duration-300" href="#">Games</a>
+<a class="text-slate-500 dark:text-slate-400 pb-1 hover:text-pink-500 transition-colors duration-300" href="#">Progress</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-secondary-container px-4 py-2 rounded-full scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-pink-600" data-icon="monetization_on" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-headline font-bold text-on-secondary-container">1,240</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container scale-105 active:scale-95 transition-transform">
+<img alt="Student Profile Avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a smiling young student with short dark hair in a bright modern educational setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlyanaM1YNXOsXyW6f-zvHOyfKkowd90ZNiYP6wKTYUAfqIba-zvlvKPo185wVgSj-DlRYrQXLjsXeylY_ti-9ltX6h8webnTJHetkOgFmOK7cn__0RaoHBJraPOwX63AwjTGVndGI2HcBok3__pLzdPVhkwVJZ8l3HvUJ1NXtEVbay3X8-6zmZSZ6C1sITP-ABJiyywOGBxZUybI2C3iJiTTkOgnX2C_6uR5tQzrHv7-LlZLhwI2pjn0_geH42WittbS-b2A2M1o6"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Navigation Rail) -->
+<aside class="fixed left-0 top-0 h-full w-32 flex flex-col items-center py-8 gap-6 z-40 bg-slate-50/80 dark:bg-slate-950/80 rounded-r-[3rem] hidden md:flex pt-28">
+<div class="flex flex-col items-center justify-center bg-pink-100 dark:bg-pink-900/30 text-pink-900 dark:text-pink-100 rounded-[2rem] p-4 w-20 h-20 active:scale-110 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-headline font-medium text-[10px] mt-1">Units</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 p-4 w-20 h-20 hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-[2rem] transition-all">
+<span class="material-symbols-outlined" data-icon="videogame_asset">videogame_asset</span>
+<span class="font-headline font-medium text-[10px] mt-1">Games</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 p-4 w-20 h-20 hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-[2rem] transition-all">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-headline font-medium text-[10px] mt-1">Progress</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 p-4 w-20 h-20 hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-[2rem] transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-headline font-medium text-[10px] mt-1">Profile</span>
+</div>
+</aside>
+<main class="md:ml-32 pt-28 pb-20 px-6 md:px-14 max-w-[1440px]">
+<!-- Hero Section with Mascot -->
+<section class="relative mb-20">
+<div class="flex flex-col md:flex-row items-center gap-8 bg-surface-container-low rounded-xl p-10 papercraft-shadow overflow-visible">
+<div class="relative w-48 h-48 md:w-64 md:h-64 flex-shrink-0 -mt-20 md:-mt-24">
+<img alt="Mascot Panda" class="w-full h-full object-contain drop-shadow-xl" data-alt="cute fluffy panda cub sitting amongst bamboo leaves, high-end 3D character design, soft studio lighting, playful expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvlNitI_yPqMiNBv375Qby079xmRqUG6y5SX_hO63JrMIs51BXZm7zZ0sS6DG9iFwXYOnnLQ5M1HzRfAt50cxZw0wfEMR39YmSjfTGPu-GEan4PCX4XG8Zj2DD2OwEOUanWoxgfEqmtftfzkmhoDi-eUirx19IXQRfnqtH1oyUgDaZH1KQx_0Ctd9PYdp_eTGJyVFo5a25fe4eS-L7_7QQT0PBrNQZ2NiezkNsBLPSfuCD9dsJoLOuBLkkQkEJWuPn2DOeZhodbWyh"/>
+</div>
+<div class="flex-grow space-y-4">
+<div class="asymmetric-bubble bg-tertiary-container p-8 papercraft-shadow max-w-xl">
+<h1 class="font-headline font-extrabold text-3xl md:text-4xl text-on-tertiary-container mb-2">Hi, Explorer!</h1>
+<p class="font-body text-lg text-on-tertiary-container/80 leading-relaxed">Ready to learn? Today we have a secret path leading to the Multiplication Garden. Let's grow some math together!</p>
+</div>
+</div>
+<div class="hidden lg:flex flex-col gap-3">
+<button class="bg-primary-fixed hover:bg-primary-dim text-on-primary-container px-8 py-4 rounded-full font-headline font-bold text-lg scale-105 transition-all shadow-lg shadow-primary/20">
+                        Daily Challenge
+                    </button>
+<span class="text-on-surface-variant text-sm font-medium text-center">3 Streaks Active 🔥</span>
+</div>
+</div>
+</section>
+<!-- Unit Cards: Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+<!-- Multiplication Magic -->
+<div class="group bg-surface-container-lowest rounded-xl p-8 papercraft-shadow flex flex-col justify-between hover:scale-[1.02] transition-transform cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/20 rounded-bl-[4rem] -mr-8 -mt-8 transition-all group-hover:scale-110"></div>
+<div class="mb-8 relative">
+<div class="w-16 h-16 bg-secondary-container rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="close">close</span>
+</div>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-2">Multiplication Magic</h3>
+<p class="font-body text-on-surface-variant">Master the power of repeated addition and groups!</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-xs font-label uppercase tracking-widest text-secondary font-bold">Progress</span>
+<span class="text-xs font-label font-bold text-on-surface">75%</span>
+</div>
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Division Discovery -->
+<div class="group bg-surface-container-lowest rounded-xl p-8 papercraft-shadow flex flex-col justify-between hover:scale-[1.02] transition-transform cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/20 rounded-bl-[4rem] -mr-8 -mt-8 transition-all group-hover:scale-110"></div>
+<div class="mb-8 relative">
+<div class="w-16 h-16 bg-primary-container rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="percent">percent</span>
+</div>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-2">Division Discovery</h3>
+<p class="font-body text-on-surface-variant">Fair sharing and splitting into equal groups.</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-xs font-label uppercase tracking-widest text-primary font-bold">Progress</span>
+<span class="text-xs font-label font-bold text-on-surface">40%</span>
+</div>
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[40%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Area Adventures -->
+<div class="group bg-surface-container-lowest rounded-xl p-8 papercraft-shadow flex flex-col justify-between hover:scale-[1.02] transition-transform cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary-container/20 rounded-bl-[4rem] -mr-8 -mt-8 transition-all group-hover:scale-110"></div>
+<div class="mb-8 relative">
+<div class="w-16 h-16 bg-tertiary-container rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="square_foot">square_foot</span>
+</div>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-2">Area Adventures</h3>
+<p class="font-body text-on-surface-variant">Exploring tiles, space, and boundary shapes.</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-xs font-label uppercase tracking-widest text-tertiary font-bold">Progress</span>
+<span class="text-xs font-label font-bold text-on-surface">15%</span>
+</div>
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[15%] rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section (Digital Papercraft Layer) -->
+<section class="mt-20 grid grid-cols-1 md:grid-cols-2 gap-10">
+<div class="bg-surface-container-high rounded-xl p-8 flex items-center gap-6">
+<div class="w-20 h-20 rounded-full bg-white flex items-center justify-center papercraft-shadow">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-xl">Level 12 Explorer</h4>
+<p class="text-on-surface-variant">Only 240 XP to next rank!</p>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-xl p-8 flex items-center gap-6">
+<div class="w-20 h-20 rounded-full bg-white flex items-center justify-center papercraft-shadow">
+<span class="material-symbols-outlined text-4xl text-secondary" data-icon="military_tech">military_tech</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-xl">Daily Rank: #4</h4>
+<p class="text-on-surface-variant">Top of Shanghai 3rd Grade!</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-10 flex flex-col md:flex-row justify-between items-center gap-4 border-t border-slate-100/10 bg-transparent">
+<p class="font-body text-xs uppercase tracking-widest text-slate-400">© 2024 MathGarden Shanghai. Digital Papercraft Edition.</p>
+<div class="flex gap-8">
+<a class="font-body text-xs uppercase tracking-widest text-slate-400 hover:text-pink-500 transition-colors" href="#">Help Center</a>
+<a class="font-body text-xs uppercase tracking-widest text-slate-400 hover:text-pink-500 transition-colors" href="#">Parents Corner</a>
+<a class="font-body text-xs uppercase tracking-widest text-slate-400 hover:text-pink-500 transition-colors" href="#">Privacy</a>
+</div>
+</footer>
+<!-- Bottom Navigation for Mobile -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-xl md:hidden flex justify-around py-4 z-50 border-t border-slate-100">
+<div class="flex flex-col items-center text-pink-600">
+<span class="material-symbols-outlined" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="text-[10px] font-bold">Units</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="videogame_asset">videogame_asset</span>
+<span class="text-[10px] font-bold">Games</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="text-[10px] font-bold">Progress</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</div>
+</nav>
+</body></html>
